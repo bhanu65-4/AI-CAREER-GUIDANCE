@@ -37,7 +37,7 @@ export const submitInterestTest = async (answers) => {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
       },
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify(answers),
     });
     return await res.json();
   } catch (error) {
@@ -54,7 +54,7 @@ export const submitSkillTest = async (answers) => {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
       },
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify(answers),
     });
     return await res.json();
   } catch (error) {

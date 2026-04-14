@@ -10,7 +10,7 @@ export default function CareerSuggestion() {
   useEffect(() => {
     (async () => {
       const res = await getResult();
-      if (res.success) setResult(res);
+      if (res.bestCareer) setResult(res);
       else setError(res.message || "No result yet");
     })();
   }, []);
@@ -31,6 +31,23 @@ export default function CareerSuggestion() {
             <h4>Your Action Plan</h4>
             <p>{result.actionPlan}</p>
           </div>
+
+          {result.learningResources && result.learningResources.length > 0 && (
+            <div className="learning-resources">
+              <h4>Recommended Learning Resources</h4>
+              <div className="resources-grid">
+                {result.learningResources.map((resource, index) => (
+                  <div key={index} className="resource-card">
+                    <h5>{resource.name}</h5>
+                    <p className="resource-type">{resource.type}</p>
+                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="resource-link">
+                      Visit Resource →
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="action-card" onClick={() => navigate("/result")}>
             <h3>View Detailed Results</h3>

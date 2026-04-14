@@ -33,26 +33,61 @@ const getCareerRecommendation = (interestAnswers, skillAnswers) => {
       title: "Software Developer",
       description: "Build applications and solve complex problems with code",
       skills: ["JavaScript", "Python", "SQL", "Git"],
+      resources: [
+        { name: "freeCodeCamp", url: "https://www.freecodecamp.org/", type: "Free Courses" },
+        { name: "The Odin Project", url: "https://www.theodinproject.com/", type: "Free Curriculum" },
+        { name: "Codecademy", url: "https://www.codecademy.com/", type: "Interactive Learning" },
+        { name: "CS50 (Harvard)", url: "https://cs50.harvard.edu/college/2024/spring/", type: "University Course" },
+        { name: "MDN Web Docs", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", type: "Documentation" }
+      ]
     },
     uiUxDesign: {
       title: "UI/UX Designer",
       description: "Create beautiful and user-friendly digital experiences",
       skills: ["Figma", "User Research", "Wireframing", "Prototyping"],
+      resources: [
+        { name: "Google UX Design", url: "https://grow.google/ux-design/", type: "Free Certificate" },
+        { name: "Coursera UX Course", url: "https://www.coursera.org/specializations/google-ux-design", type: "Professional Course" },
+        { name: "Interaction Design Foundation", url: "https://www.interaction-design.org/", type: "Design Theory" },
+        { name: "Figma Learn", url: "https://www.figma.com/resources/learn-design/", type: "Tool Tutorials" },
+        { name: "Dribbble", url: "https://dribbble.com/", type: "Inspiration & Community" }
+      ]
     },
     cybersecurity: {
       title: "Cybersecurity Specialist",
       description: "Protect systems and data from digital threats",
       skills: ["Network Security", "Vulnerability Assessment", "Firewalls", "Ethical Hacking"],
+      resources: [
+        { name: "Cybrary", url: "https://www.cybrary.it/", type: "Free Training" },
+        { name: "TryHackMe", url: "https://tryhackme.com/", type: "Practical Labs" },
+        { name: "CompTIA Security+", url: "https://www.comptia.org/certifications/security", type: "Certification" },
+        { name: "OWASP", url: "https://owasp.org/www-project-top-ten/", type: "Security Standards" },
+        { name: "HackTheBox", url: "https://www.hackthebox.com/", type: "CTF Challenges" }
+      ]
     },
     digitalMarketing: {
       title: "Digital Marketing Specialist",
       description: "Grow brands and engage audiences online",
       skills: ["Social Media", "SEO", "Content Creation", "Analytics"],
+      resources: [
+        { name: "Google Digital Garage", url: "https://learndigital.withgoogle.com/digitalgarage", type: "Free Certificate" },
+        { name: "HubSpot Academy", url: "https://academy.hubspot.com/", type: "Marketing Courses" },
+        { name: "Google Ads Certification", url: "https://ads.google.com/home/courses/", type: "Ads Certification" },
+        { name: "SEMrush Learning", url: "https://www.semrush.com/academy/", type: "SEO Tools" },
+        { name: "Buffer Social Media Guide", url: "https://buffer.com/library/", type: "Social Media Resources" }
+      ]
     },
     dataAnalysis: {
       title: "Data Analyst",
       description: "Extract insights from data to drive business decisions",
       skills: ["SQL", "Statistics", "Data Visualization", "Excel"],
+      resources: [
+        { name: "Google Data Analytics", url: "https://grow.google/data-analytics/", type: "Free Certificate" },
+        { name: "Kaggle Learn", url: "https://www.kaggle.com/learn", type: "Free Courses" },
+        { name: "DataCamp", url: "https://www.datacamp.com/", type: "Interactive Learning" },
+        { name: "Tableau Public", url: "https://public.tableau.com/en-us/s/", type: "Visualization Tool" },
+        { name: "SQLZoo", url: "https://sqlzoo.net/", type: "SQL Practice" }
+      ]
     },
   };
 
@@ -62,6 +97,7 @@ const getCareerRecommendation = (interestAnswers, skillAnswers) => {
     career: career.title,
     description: career.description,
     skills: career.skills,
+    resources: career.resources,
     score: Math.round(scores[bestCareer] * 10) / 10, // Round to 1 decimal
   };
 };

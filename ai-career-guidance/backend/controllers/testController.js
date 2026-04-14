@@ -5,7 +5,11 @@ const submitInterestTest = async (req, res) => {
   try {
     let { answers } = req.body;
     const userId = req.userId;
-    console.log("Received body of intreset");
+    console.log("Received body of interest:", req.body);
+    console.log("Answers object:", answers);
+    console.log("Answers type:", typeof answers);
+    console.log("Answers keys:", Object.keys(answers));
+    console.log("Answers values:", Object.values(answers));
     
     // Handle if answers is wrapped in an array
     if (Array.isArray(answers) && answers.length > 0) {
@@ -18,9 +22,9 @@ const submitInterestTest = async (req, res) => {
     }
 
     // Calculate interest score (average of all answers)
-    const answerValues = Object.values(answers);
+    const answerValues = Object.values(answers).map(val => Number(val)).filter(val => !isNaN(val) && val >= 1 && val <= 5);
     if (answerValues.length === 0) {
-      return res.status(400).json({ message: "No answers provided" });
+      return res.status(400).json({ message: "No valid answers provided" });
     }
 
     const interestScore = answerValues.reduce((sum, val) => sum + val, 0) / answerValues.length;
@@ -29,7 +33,10 @@ const submitInterestTest = async (req, res) => {
     // Convert answers to ensure all values are numbers for the Map
     const convertedAnswers = {};
     for (const [key, val] of Object.entries(answers)) {
-      convertedAnswers[key] = Number(val);
+      const numVal = Number(val);
+      if (!isNaN(numVal) && numVal >= 1 && numVal <= 5) {
+        convertedAnswers[key] = numVal;
+      }
     }
     
     // Update user with interest answers and score
@@ -102,11 +109,16 @@ const submitSkillTest = async (req, res) => {
     // Generate career recommendation
     const recommendation = getCareerRecommendation(interestAnswers, skillAnswersObj);
     const actionPlan = generateActionPlan(recommendation.career);
+    console.log("Generated recommendation:", recommendation);
+    console.log("Generated action plan:", actionPlan);
 
     // Convert answers to ensure all values are numbers for the Map
     const convertedAnswers = {};
     for (const [key, val] of Object.entries(answers)) {
-      convertedAnswers[key] = Number(val);
+      const numVal = Number(val);
+      if (!isNaN(numVal) && numVal >= 1 && numVal <= 5) {
+        convertedAnswers[key] = numVal;
+      }
     }
 
     // Update user with all results
@@ -117,6 +129,7 @@ const submitSkillTest = async (req, res) => {
       bestCareer: recommendation.career,
       careerNotes: recommendation.description,
       actionPlan: actionPlan.join("\n• "),
+      learningResources: recommendation.resources,
     });
 
     res.json({

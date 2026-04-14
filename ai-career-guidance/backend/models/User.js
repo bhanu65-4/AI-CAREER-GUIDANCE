@@ -10,7 +10,8 @@ const UserSchema = new mongoose.Schema({
   totalScore: { type: Number, default: 0 },
   bestCareer: { type: String, default: "" },
   careerNotes: { type: String, default: "" },
-  actionPlan: { type: String, default: "" }
+  actionPlan: { type: String, default: "" },
+  learningResources: { type: [Object], default: [] }
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", UserSchema);

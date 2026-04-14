@@ -8,6 +8,7 @@ export default function Login() {
   const [mode, setMode] = useState("login");
   const [input, setInput] = useState({ email: "", password: "" });
   const [message, setMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => setInput((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -29,7 +30,24 @@ export default function Login() {
       <h2>{mode === "login" ? "Login" : "Signup"}</h2>
       <form onSubmit={submit}>
         <input name="email" type="email" placeholder="Email" value={input.email} onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password" value={input.password} onChange={handleChange} required />
+        <div className="password-input-container">
+          <input 
+            name="password" 
+            type={showPassword ? "text" : "password"} 
+            placeholder="Password" 
+            value={input.password} 
+            onChange={handleChange} 
+            required 
+          />
+          <button 
+            type="button" 
+            className="password-toggle" 
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? "🙈" : "👁️"}
+          </button>
+        </div>
         <button type="submit">{mode === "login" ? "Login" : "Signup"}</button>
       </form>
       <button className="link-btn" onClick={() => setMode((m) => (m === "login" ? "signup" : "login"))}>

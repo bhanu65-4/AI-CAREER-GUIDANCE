@@ -5,8 +5,16 @@ const getResult = async (req, res) => {
     const userId = req.userId;
 
     const user = await User.findById(userId).select(
-      "interestScore skillScore totalScore bestCareer careerNotes actionPlan"
+      "interestScore skillScore totalScore bestCareer careerNotes actionPlan learningResources"
     );
+
+    console.log("User result data:", {
+      userId,
+      interestScore: user?.interestScore,
+      skillScore: user?.skillScore,
+      bestCareer: user?.bestCareer,
+      hasCareer: !!user?.bestCareer
+    });
 
     if (!user) {
       return res.status(404).json({ message: "User not found" });
@@ -23,6 +31,7 @@ const getResult = async (req, res) => {
       bestCareer: user.bestCareer,
       careerNotes: user.careerNotes,
       actionPlan: user.actionPlan,
+      learningResources: user.learningResources,
     });
   } catch (error) {
     res.status(500).json({ message: "Server error" });
