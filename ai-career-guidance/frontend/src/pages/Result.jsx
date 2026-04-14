@@ -1,21 +1,47 @@
 import { useEffect, useState } from "react";
-import { getResult } from "../api";
+import { getResult, updateResourceProgress } from "../api";
 
 export default function Result() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [progress, setProgress] = useState({});
 
   useEffect(() => {
     (async () => {
       const res = await getResult();
-      if (res.bestCareer) setResult(res);
-      else setError(res.message || "No result yet");
+      if (res.bestCareer) {
+        setResult(res);
+        // Initialize progress from backend
+        const prog = {};
+        (res.resourceProgress || []).forEach(p => {
+          prog[p.resourceIndex] = p;
+        });
+        setProgress(prog);
+      } else {
+        setError(res.message || "No result yet");
+      }
     })();
   }, []);
 
+  const handleProgressChange = async (index, field, value) => {
+    const newProgress = { ...progress };
+    if (!newProgress[index]) {
+      newProgress[index] = { done: false, percentage: 0, relearn: false };
+    }
+    newProgress[index][field] = value;
+    setProgress(newProgress);
+
+    // Update backend
+    await updateResourceProgress(index, newProgress[index].done, newProgress[index].percentage, newProgress[index].relearn);
+  };
+
   return (
-    <div className="page">
-      <h2>Your Career Assessment Results</h2>
+    <div className="test-page">
+      <div className="test-header">
+        <h2>📊 Your Assessment Results</h2>
+        <p>Your personalized career recommendations based on your assessment</p>
+      </div>
+      <div className="page">
       {error && <div className="error">{error}</div>}
       {result && (
         <div className="results-container">
@@ -59,6 +85,32 @@ export default function Result() {
                     <a href={resource.url} target="_blank" rel="noopener noreferrer" className="resource-link">
                       Visit Resource →
                     </a>
+                    <div className="progress-controls">
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={progress[index]?.done || false}
+                          onChange={(e) => handleProgressChange(index, 'done', e.target.checked)}
+                        />
+                        Done
+                      </label>
+                      <label>
+                        Progress (%):
+                        <input
+                          type="number"
+                          min="0"
+                          max="100"
+                          value={progress[index]?.percentage || 0}
+                          onChange={(e) => handleProgressChange(index, 'percentage', parseInt(e.target.value) || 0)}
+                        />
+                      </label>
+                      <button
+                        onClick={() => handleProgressChange(index, 'relearn', !progress[index]?.relearn)}
+                        className="relearn-btn"
+                      >
+                        {progress[index]?.relearn ? 'Re-learning' : 'Re-learn'}
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -66,6 +118,7 @@ export default function Result() {
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

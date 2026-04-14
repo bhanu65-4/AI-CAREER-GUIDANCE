@@ -25,9 +25,19 @@ export default function InterestTest() {
   };
 
   return (
-    <div className="page">
-      <h2>Interest Test</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="test-page">
+      <div className="test-header">
+        <h2>🎯 Interest Test</h2>
+        <p>Discover what excites you! Rate each statement based on your genuine interests.</p>
+        <div className="progress-bar">
+          <div className="progress-fill" style={{
+            width: `${(Object.keys(responses).length / interestQuestions.length) * 100}%`
+          }}></div>
+        </div>
+        <p className="progress-text">{Object.keys(responses).length}/{interestQuestions.length} Answered</p>
+      </div>
+      <div className="page">
+        <form onSubmit={handleSubmit}>
         {interestQuestions.map((q) => (
           <div key={q.id} className="question">
             <p>{q.id}. {q.text}</p>
@@ -35,9 +45,8 @@ export default function InterestTest() {
               {[
                 { value: 1, label: "Strongly Disagree" },
                 { value: 2, label: "Disagree" },
-                { value: 3, label: "Neutral" },
-                { value: 4, label: "Agree" },
-                { value: 5, label: "Strongly Agree" }
+                { value: 3, label: "Agree" },
+                { value: 4, label: "Strongly Agree" }
               ].map(({ value, label }) => (
                 <label key={value}>
                   <input
@@ -54,8 +63,9 @@ export default function InterestTest() {
           </div>
         ))}
         <button type="submit">Submit Interest Test</button>
-      </form>
-      {error && <p className="error">{error}</p>}
+        </form>
+        {error && <p className="error">{error}</p>}
+      </div>
     </div>
   );
 }

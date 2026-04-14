@@ -25,9 +25,19 @@ export default function SkillTest() {
   };
 
   return (
-    <div className="page">
-      <h2>Skill Test</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="test-page">
+      <div className="test-header">
+        <h2>🛠️ Skill Test</h2>
+        <p>Evaluate your current skills! Rate each statement based on your actual proficiency.</p>
+        <div className="progress-bar">
+          <div className="progress-fill" style={{
+            width: `${(Object.keys(responses).length / skillQuestions.length) * 100}%`
+          }}></div>
+        </div>
+        <p className="progress-text">{Object.keys(responses).length}/{skillQuestions.length} Answered</p>
+      </div>
+      <div className="page">
+        <form onSubmit={handleSubmit}>
         {skillQuestions.map((q) => (
           <div key={q.id} className="question">
             <p>{q.id}. {q.text}</p>
@@ -35,9 +45,8 @@ export default function SkillTest() {
               {[
                 { value: 1, label: "Strongly Disagree" },
                 { value: 2, label: "Disagree" },
-                { value: 3, label: "Neutral" },
-                { value: 4, label: "Agree" },
-                { value: 5, label: "Strongly Agree" }
+                { value: 3, label: "Agree" },
+                { value: 4, label: "Strongly Agree" }
               ].map(({ value, label }) => (
                 <label key={value}>
                   <input
@@ -54,8 +63,9 @@ export default function SkillTest() {
           </div>
         ))}
         <button type="submit">Submit Skill Test</button>
-      </form>
-      {error && <p className="error">{error}</p>}
+        </form>
+        {error && <p className="error">{error}</p>}
+      </div>
     </div>
   );
 }

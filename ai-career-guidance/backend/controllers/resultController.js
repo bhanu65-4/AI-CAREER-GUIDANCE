@@ -5,7 +5,7 @@ const getResult = async (req, res) => {
     const userId = req.userId;
 
     const user = await User.findById(userId).select(
-      "interestScore skillScore totalScore bestCareer careerNotes actionPlan learningResources"
+      "interestScore skillScore totalScore bestCareer careerNotes actionPlan learningResources resourceProgress"
     );
 
     console.log("User result data:", {
@@ -32,10 +32,44 @@ const getResult = async (req, res) => {
       careerNotes: user.careerNotes,
       actionPlan: user.actionPlan,
       learningResources: user.learningResources,
+      resourceProgress: user.resourceProgress,
     });
   } catch (error) {
     res.status(500).json({ message: "Server error" });
   }
 };
 
-module.exports = { getResult };
+const updateResourceProgress = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const { resourceIndex, done, percentage, relearn } = req.body;
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (!user.resourceProgress) {
+      user.resourceProgress = [];
+    }
+
+    // Find or create progress entry
+    let progress = user.resourceProgress.find(p => p.resourceIndex === resourceIndex);
+    if (!progress) {
+      progress = { resourceIndex, done: false, percentage: 0, relearn: false };
+      user.resourceProgress.push(progress);
+    }
+
+    if (done !== undefined) progress.done = done;
+    if (percentage !== undefined) progress.percentage = percentage;
+    if (relearn !== undefined) progress.relearn = relearn;
+
+    await user.save();
+
+    res.json({ message: "Progress updated successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+module.exports = { getResult, updateResourceProgress };

@@ -9,7 +9,7 @@ export const signup = async (userData) => {
       body: JSON.stringify(userData),
     });
     return await res.json();
-  } catch (error) {
+  } catch {
     return { message: "Network error" };
   }
 };
@@ -22,7 +22,7 @@ export const login = async (userData) => {
       body: JSON.stringify(userData),
     });
     return await res.json();
-  } catch (error) {
+  } catch {
     return { message: "Network error" };
   }
 };
@@ -40,7 +40,7 @@ export const submitInterestTest = async (answers) => {
       body: JSON.stringify(answers),
     });
     return await res.json();
-  } catch (error) {
+  } catch {
     return { message: "Network error" };
   }
 };
@@ -57,7 +57,7 @@ export const submitSkillTest = async (answers) => {
       body: JSON.stringify(answers),
     });
     return await res.json();
-  } catch (error) {
+  } catch {
     return { message: "Network error" };
   }
 };
@@ -72,7 +72,24 @@ export const getResult = async () => {
       },
     });
     return await res.json();
-  } catch (error) {
+  } catch {
+    return { message: "Network error" };
+  }
+};
+
+export const updateResourceProgress = async (resourceIndex, done, percentage, relearn) => {
+  try {
+    const token = localStorage.getItem("token");
+    const res = await fetch(`${API_BASE}/result/progress`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
+      },
+      body: JSON.stringify({ resourceIndex, done, percentage, relearn }),
+    });
+    return await res.json();
+  } catch {
     return { message: "Network error" };
   }
 };

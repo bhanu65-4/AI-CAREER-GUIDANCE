@@ -22,7 +22,7 @@ const submitInterestTest = async (req, res) => {
     }
 
     // Calculate interest score (average of all answers)
-    const answerValues = Object.values(answers).map(val => Number(val)).filter(val => !isNaN(val) && val >= 1 && val <= 5);
+    const answerValues = Object.values(answers).map(val => Number(val)).filter(val => !isNaN(val) && val >= 1 && val <= 4);
     if (answerValues.length === 0) {
       return res.status(400).json({ message: "No valid answers provided" });
     }
@@ -34,7 +34,7 @@ const submitInterestTest = async (req, res) => {
     const convertedAnswers = {};
     for (const [key, val] of Object.entries(answers)) {
       const numVal = Number(val);
-      if (!isNaN(numVal) && numVal >= 1 && numVal <= 5) {
+      if (!isNaN(numVal) && numVal >= 1 && numVal <= 4) {
         convertedAnswers[key] = numVal;
       }
     }
@@ -42,7 +42,7 @@ const submitInterestTest = async (req, res) => {
     // Update user with interest answers and score
     await User.findByIdAndUpdate(userId, {
       interestAnswers: convertedAnswers,
-      interestScore: Math.round(interestScore * 10) / 10,
+      interestScore: Math.round((interestScore / 4) * 100 * 10) / 10,
     });
 
     res.json({ message: "Interest test submitted successfully", score: Math.round(interestScore * 10) / 10 });
@@ -80,7 +80,7 @@ const submitSkillTest = async (req, res) => {
     // Validate that all values are numbers and not NaN
     const numericAnswers = answerValues.map(val => {
       const num = Number(val);
-      if (isNaN(num)) {
+      if (isNaN(num) || num < 1 || num > 4) {
         throw new Error(`Invalid answer value: ${val}`);
       }
       return num;
@@ -124,7 +124,7 @@ const submitSkillTest = async (req, res) => {
     // Update user with all results
     await User.findByIdAndUpdate(userId, {
       skillAnswers: convertedAnswers,
-      skillScore: Math.round(skillScore * 10) / 10,
+      skillScore: Math.round((skillScore / 4) * 100 * 10) / 10,
       totalScore: Math.round(totalScore * 10) / 10,
       bestCareer: recommendation.career,
       careerNotes: recommendation.description,

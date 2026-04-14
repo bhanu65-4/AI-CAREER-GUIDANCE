@@ -11,7 +11,8 @@ const UserSchema = new mongoose.Schema({
   bestCareer: { type: String, default: "" },
   careerNotes: { type: String, default: "" },
   actionPlan: { type: String, default: "" },
-  learningResources: { type: [Object], default: [] }
+  learningResources: { type: [Object], default: [] },
+  resourceProgress: { type: [Object], default: [] }
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", UserSchema);
